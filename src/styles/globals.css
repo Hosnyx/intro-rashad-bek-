@@ -1,0 +1,43 @@
+:root {
+  --color-black: #000000;
+  --color-bg: #0a0806;
+  --color-gold-light: #fcf6ba;
+  --color-gold: #d4af37;
+  --color-gold-dark: #aa771c;
+  --color-gold-glow: rgba(212, 175, 55, 0.4);
+  --color-text-main: #ffffff;
+  --color-text-muted: rgba(255, 255, 255, 0.7);
+
+  --font-primary: 'Cairo', sans-serif;
+  --font-serif: 'Amiri', serif;
+  --font-decorative: 'Aref Ruqaa', serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--color-black);
+  color: var(--color-text-main);
+  font-family: var(--font-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+}
