@@ -15,10 +15,15 @@ export default function App() {
       <Suspense fallback={null}>
         <CursorLight />
       </Suspense>
-      <main dir="rtl">
-        {showVideo ? (
-          <VideoIntro onComplete={() => window.location.href = 'https://rashad-bek-678284731962.europe-west1.run.app'} />
-        ) : isLoading ? (
+      
+      {/* Video is always in the DOM to allow for audio unlocking during click events */}
+      <VideoIntro 
+        isActive={showVideo} 
+        onComplete={() => window.location.href = 'https://rashad-bek-678284731962.europe-west1.run.app'} 
+      />
+      
+      <main dir="rtl" style={{ display: showVideo ? 'none' : 'block' }}>
+        {isLoading ? (
           <LoadingScreen onComplete={() => setIsLoading(false)} />
         ) : (
           <>

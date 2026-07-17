@@ -3,24 +3,28 @@ import gsap from 'gsap';
 import styles from '../styles/videoIntro.module.css';
 
 interface VideoIntroProps {
+  isActive?: boolean;
   onComplete: () => void;
 }
 
-const VideoIntro = ({ onComplete }: VideoIntroProps) => {
+const VideoIntro = ({ isActive = true, onComplete }: VideoIntroProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    // Attempt to force play if autoPlay attribute isn't enough
-    if (videoRef.current) {
+    // Play video when isActive becomes true
+    if (isActive && videoRef.current) {
+      videoRef.current.currentTime = 0;
       const playPromise = videoRef.current.play();
       if (playPromise !== undefined) {
         playPromise.catch((error) => {
-          console.warn("Auto-play failed, video might need muted attribute or user interaction:", error);
+          console.warn("Auto-play failed:", error);
         });
       }
+    } else if (!isActive && videoRef.current) {
+      videoRef.current.pause();
     }
-  }, []);
+  }, [isActive]);
 
   const handleEnded = () => {
     if (!containerRef.current) return;
@@ -34,13 +38,21 @@ const VideoIntro = ({ onComplete }: VideoIntroProps) => {
   };
 
   return (
-    <div className={styles.container} ref={containerRef}>
+    <div 
+      className={styles.container} 
+      ref={containerRef}
+      style={{ 
+        opacity: isActive ? 1 : 0,
+        pointerEvents: isActive ? 'all' : 'none',
+        zIndex: isActive ? 100000 : -1
+      }}
+    >
       <video 
+        id="intro-video"
         ref={videoRef}
         className={styles.videoPlayer}
-        src="./assets/intro.mp4"
+        src="/assets/intro.mp4"
         playsInline
-        autoPlay
         onEnded={handleEnded}
       />
     </div>

@@ -17,6 +17,21 @@ const CTAButton = ({ href, onComplete, children, className }: CTAButtonProps) =>
 
     if (!buttonRef.current) return;
 
+    // Unlock video autoplay policy on iOS/Safari by playing and immediately pausing
+    // during a trusted user interaction event.
+    const video = document.getElementById('intro-video') as HTMLVideoElement;
+    if (video) {
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          video.pause();
+          video.currentTime = 0;
+        }).catch(() => {
+          // Ignore play errors here
+        });
+      }
+    }
+
     // Play cinematic sound
     playFlashSound();
 
